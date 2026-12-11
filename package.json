@@ -1,0 +1,13 @@
+{
+    "name": "price-tracker",
+    "private": true,
+    "scripts": {
+        "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+        "lint": "npm --prefix server run lint && npm --prefix client run lint",
+        "format": "prettier --write server/src client/src"
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1",
+        "prettier": "^3.10.1"
+    }
+}

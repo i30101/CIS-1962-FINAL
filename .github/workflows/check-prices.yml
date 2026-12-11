@@ -1,0 +1,19 @@
+name: Check prices
+
+on:
+    schedule:
+        - cron: '0 */3 * * *'
+    workflow_dispatch:
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Run price checks
+              env:
+                  API_URL: ${{ secrets.API_URL }}
+                  CRON_SECRET: ${{ secrets.CRON_SECRET }}
+              run: |
+                  url=$(echo "$API_URL" | tr -d '[:space:]')
+                  secret=$(echo "$CRON_SECRET" | tr -d '[:space:]')
+                  curl --fail --max-time 900 -X POST -H "Authorization: Bearer $secret" "${url%/}/api/checks/run"

@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  phone        String?
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  items        Item[]
+  alerts       Alert[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Item {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  links     Link[]
+  rules     Rule[]
+  alerts    Alert[]
+}
+
+model Link {
+  id            String     @id @default(cuid())
+  itemId        String
+  url           String
+  vendor        String
+  status        String     @default("pending")
+  price         Float?
+  inStock       Boolean?
+  lastCheckedAt DateTime?
+  item          Item       @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  snapshots     Snapshot[]
+}
+
+model Snapshot {
+  id        String   @id @default(cuid())
+  linkId    String
+  price     Float
+  inStock   Boolean
+  checkedAt DateTime @default(now())
+  link      Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
+}
+
+model Rule {
+  id          String  @id @default(cuid())
+  itemId      String
+  maxPrice    Float?
+  needInStock Boolean @default(true)
+  sendSms     Boolean @default(false)
+  item        Item    @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model Alert {
+  id        String   @id @default(cuid())
+  userId    String
+  itemId    String
+  message   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model SiteSelector {
+  host          String @id
+  priceSelector String
+  stockSelector String
+}

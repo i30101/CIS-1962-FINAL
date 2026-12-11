@@ -1,0 +1,9 @@
+{
+    "rewrites": [
+        {
+            "source": "/api/:path*",
+            "destination": "https://price-tracker-api-6va7.onrender.com/api/:path*"
+        },
+        { "source": "/(.*)", "destination": "/index.html" }
+    ]
+}

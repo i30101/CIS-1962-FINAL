@@ -1,0 +1,26 @@
+services:
+    - type: web
+      name: price-tracker-api
+      runtime: node
+      plan: free
+      rootDir: server
+      buildCommand: npm install && npm run build
+      startCommand: npm start
+      healthCheckPath: /api/health
+      envVars:
+          - key: NODE_ENV
+            value: production
+          - key: DATABASE_URL
+            sync: false
+          - key: CRON_SECRET
+            generateValue: true
+          - key: GEMINI_API_KEY
+            sync: false
+          - key: TWILIO_ACCOUNT_SID
+            sync: false
+          - key: TWILIO_AUTH_TOKEN
+            sync: false
+          - key: TWILIO_PHONE_NUMBER
+            sync: false
+          - key: TWILIO_TEMPLATE
+            sync: false
